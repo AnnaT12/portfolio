@@ -25,7 +25,3 @@ Le site est responsive et respecte la préférence `prefers-reduced-motion`.
 Ouvrir `portfolio.html` dans un navigateur.
 
 Pour le publier avec GitHub Pages, renommer le fichier en `index.html` puis activer Pages dans les paramètres du dépôt.
-
-## À personnaliser
-
-Les liens de la section Contact sont encore des valeurs par défaut dans `portfolio.html` (adresse email, profil GitHub, profil LinkedIn).

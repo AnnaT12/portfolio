@@ -1,27 +1,31 @@
-# Portfolio — Anna
+# Mon portfolio
 
-Portfolio personnel d'Anna, en reconversion vers l'administration systèmes et réseaux : alternante support N1 chez Koesio et étudiante en BTS SIO option SISR à MyDigitalSchool Angers.
+Bienvenue sur le dépôt de mon portfolio. Je m'appelle Anna, j'ai été assistante vétérinaire pendant cinq ans avant de me reconvertir dans l'administration systèmes et réseaux. Aujourd'hui, je suis en alternance chez Koesio (support N1) et en BTS SIO option SISR à MyDigitalSchool Angers.
 
-Le site présente le parcours, les compétences et les projets de home lab.
+J'ai créé ce site pour présenter mon parcours, mes compétences et les projets de home lab sur lesquels je m'entraîne.
 
-## Contenu du site
+## Ce que vous y trouverez
 
-- **Parcours** : de l'assistanat vétérinaire à l'infrastructure IT (auto-formation CCNA, home lab, alternance, BTS SIO).
+- **Parcours** : ma reconversion, de l'auto-formation CCNA à mon alternance et au BTS.
 - **Compétences** : réseaux, systèmes, Microsoft 365, support et outils.
 - **Projets de home lab** :
-  - *Atlantique Services* : domaine Active Directory, Windows Server, GLPI et scripts PowerShell d'onboarding.
-  - *Lab Debian client/serveur* : SSH, Apache, cron, gestion des utilisateurs et des paquets.
-  - *Simulation réseau GNS3* : topologies réseau combinées à VirtualBox.
-- **Contact** : email, GitHub et LinkedIn.
+  - *Atlantique Services* : une entreprise fictive avec un domaine Active Directory sur Windows Server, un serveur GLPI sous Ubuntu et des scripts PowerShell pour automatiser la création des comptes.
+  - *Lab Debian client/serveur* : deux machines virtuelles pour pratiquer l'administration Linux (paquets, utilisateurs, SSH, Apache, cron).
+  - *Simulation réseau GNS3* : des topologies réseau simulées pour mettre en pratique le programme du BTS.
+- **Contact** : mon email, mon GitHub et mon LinkedIn.
 
-## Technologies
+## Comment je l'ai construit
 
-Page unique en HTML et CSS, avec un peu de JavaScript natif (animations d'apparition au défilement). Aucune dépendance ni étape de build. Les polices (Space Grotesk, IBM Plex Sans et Mono) sont chargées depuis Google Fonts.
+Une seule page en HTML et CSS, avec un peu de JavaScript natif pour les animations au défilement. Pas de dépendance ni de build. Les polices (Space Grotesk, IBM Plex Sans et Mono) viennent de Google Fonts.
 
-Le site est responsive et respecte la préférence `prefers-reduced-motion`.
+Le site s'adapte aux écrans mobiles et respecte la préférence de réduction des animations.
 
-## Utilisation
+## Le consulter
 
-Ouvrir `portfolio.html` dans un navigateur.
+Il suffit d'ouvrir `portfolio.html` dans un navigateur.
 
-Pour le publier avec GitHub Pages, renommer le fichier en `index.html` puis activer Pages dans les paramètres du dépôt.
+## Me contacter
+
+- Email : anna.tumiati@gmail.com
+- LinkedIn : https://www.linkedin.com/in/anna-tumiati/
+- GitHub : https://github.com/AnnaT12

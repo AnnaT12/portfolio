@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Anna — Administration systèmes &amp; réseaux</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #161419;
+    --bg-alt: #1E1B23;
+    --ink: #EDEBF0;
+    --ink-soft: #9995A3;
+    --accent: #9683C9;
+    --accent-vivid: #B47BFF;
+    --accent-soft: #2A2433;
+    --line: #2E2A36;
+    --radius: 3px;
+  }
+  * { box-sizing: border-box; }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: env(safe-area-inset-top, 0px);
+  }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  h1, h2, h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    line-height: 1.15;
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+  a { color: inherit; }
+  .mono { font-family: 'IBM Plex Mono', monospace; }
+
+  .wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  /* ---------- Header ---------- */
+  header {
+    position: sticky;
+    top: 0;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 10;
+    background: rgba(22, 20, 25, 0.88);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+  }
+  .header-inner {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 16px 28px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .brand {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 1.05rem;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .brand-mark { flex: none; display: block; }
+  nav {
+    display: flex;
+    gap: 22px;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+  }
+  nav a { text-decoration: none; border-bottom: 1px solid transparent; padding-bottom: 2px; transition: border-color .15s ease, color .15s ease; }
+  nav a:hover { color: var(--ink); border-color: var(--accent); }
+  nav a:focus-visible, a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    padding: 88px 0 40px;
+    margin: 0;
+    background: none;
+    border: none;
+    border-radius: 0;
+  }
+  .hero-kicker {
+    color: var(--accent-vivid);
+    font-size: 0.92rem;
+    margin-bottom: 18px;
+  }
+  .hero h1 {
+    font-size: clamp(2.1rem, 5vw, 3.1rem);
+    max-width: 14ch;
+    opacity: 0;
+    transform: translateY(10px);
+    animation: rise .7s ease forwards;
+  }
+  .hero h1 .line2 { animation-delay: .12s; }
+  .hero h1 span { display: block; opacity: 0; transform: translateY(10px); animation: rise .7s ease forwards; }
+  .hero h1 span:nth-child(2) { animation-delay: .12s; }
+  @keyframes rise { to { opacity: 1; transform: translateY(0); } }
+  @media (prefers-reduced-motion: reduce) {
+    .hero h1 span { animation: none; opacity: 1; transform: none; }
+  }
+  .hero p.lede {
+    margin-top: 26px;
+    max-width: 56ch;
+    font-size: 1.08rem;
+    color: var(--ink-soft);
+  }
+  .hero-meta {
+    margin-top: 34px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 28px;
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+  }
+  .hero-meta div { display: flex; align-items: baseline; gap: 8px; }
+  .hero-meta .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-vivid); flex: none; }
+
+  section {
+    margin: 28px 0;
+    padding: 48px 44px;
+    background: var(--bg-alt);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+  section > h2 {
+    font-size: 1.5rem;
+    margin-bottom: 40px;
+  }
+  @media (max-width: 640px) {
+    section { padding: 36px 24px; }
+  }
+
+  /* ---------- Scroll reveal ---------- */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity .7s cubic-bezier(.2,.6,.2,1), transform .7s cubic-bezier(.2,.6,.2,1);
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+  }
+
+  /* ---------- Parcours (timeline / cable) ---------- */
+  .timeline {
+    position: relative;
+    padding-left: 28px;
+  }
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 6px;
+    bottom: 6px;
+    width: 2px;
+    background: linear-gradient(var(--accent), var(--line));
+  }
+  .tl-item { position: relative; padding-bottom: 38px; }
+  .tl-item:last-child { padding-bottom: 0; }
+  .tl-item::before {
+    content: "";
+    position: absolute;
+    left: -28px;
+    top: 4px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent-vivid);
+    border: 2px solid var(--accent-vivid);
+  }
+  .tl-date {
+    font-size: 0.82rem;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .tl-item h3 { font-size: 1.08rem; font-weight: 600; }
+  .tl-item p { margin: 8px 0 0; color: var(--ink-soft); max-width: 58ch; font-size: 0.97rem; }
+
+  /* ---------- Compétences ---------- */
+  .skill-groups {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px 40px;
+  }
+  .skill-group h3 {
+    font-size: 0.98rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+  }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.8rem;
+    padding: 5px 10px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    color: var(--ink-soft);
+    background: var(--bg-alt);
+  }
+
+  /* ---------- Projets ---------- */
+  .projects { display: flex; flex-direction: column; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .project {
+    background: var(--bg);
+    padding: 26px 28px;
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 24px;
+  }
+  .project h3 { font-size: 1.05rem; }
+  .project .stack { margin-top: 10px; color: var(--accent); font-size: 0.82rem; }
+  .project p { margin: 0; color: var(--ink-soft); font-size: 0.95rem; }
+  @media (max-width: 640px) {
+    .project { grid-template-columns: 1fr; }
+    .skill-groups { grid-template-columns: 1fr; }
+  }
+
+  /* ---------- Contact ---------- */
+  .contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 24px;
+  }
+  .contact-links a {
+    text-decoration: none;
+    border: 1px solid var(--line);
+    padding: 10px 16px;
+    border-radius: var(--radius);
+    font-size: 0.92rem;
+    transition: border-color .15s ease, background .15s ease;
+  }
+  .contact-links a:hover { border-color: var(--accent-vivid); background: var(--accent-soft); }
+
+  footer {
+    padding: 32px 0 44px;
+    color: var(--ink-soft);
+    font-size: 0.82rem;
+    border-top: 1px solid var(--line);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <svg class="brand-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <line x1="5" y1="18" x2="12" y2="5.5" stroke="var(--accent-vivid)" stroke-width="1.4" opacity="0.6"/>
+        <line x1="19" y1="18" x2="12" y2="5.5" stroke="var(--accent-vivid)" stroke-width="1.4" opacity="0.6"/>
+        <line x1="5" y1="18" x2="19" y2="18" stroke="var(--accent-vivid)" stroke-width="1.4" opacity="0.6"/>
+        <circle cx="12" cy="5.5" r="2.6" fill="var(--accent-vivid)"/>
+        <circle cx="5" cy="18" r="2.6" fill="var(--accent-vivid)"/>
+        <circle cx="19" cy="18" r="2.6" fill="var(--accent-vivid)"/>
+      </svg>
+      <span>Anna</span>
+    </div>
+    <nav>
+      <a href="#parcours">Parcours</a>
+      <a href="#competences">Compétences</a>
+      <a href="#projets">Projets</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero" style="border-top:none;">
+    <div class="hero-kicker mono">Administration systèmes &amp; réseaux</div>
+    <h1><span>De l'assistanat vétérinaire</span><span class="line2">à l'infrastructure IT.</span></h1>
+    <p class="lede">
+      Après cinq ans comme assistante vétérinaire spécialisée — et référente informatique officieuse de mes équipes —
+      j'ai engagé une reconversion complète vers l'administration systèmes et réseaux. Aujourd'hui en alternance
+      chez Koesio et en BTS SIO option SISR, je construis mes compétences par la pratique : home lab, scripts,
+      infrastructures simulées.
+    </p>
+    <div class="hero-meta">
+      <div><span class="dot"></span>Les Ponts-de-Cé, France</div>
+      <div><span class="dot"></span>Alternance — Koesio (ESN/MSP)</div>
+      <div><span class="dot"></span>BTS SIO SISR — MyDigitalSchool Angers</div>
+    </div>
+  </section>
+
+  <section id="parcours" class="reveal">
+    <h2>Parcours</h2>
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-date mono">Début 2025</div>
+        <h3>Reconversion amorcée</h3>
+        <p>Début de l'auto-formation réseau : CCNA 200-301 via Jeremy's IT Lab et Cisco NetAcad, pratique sur
+          Packet Tracer, premières bases en Active Directory, PowerShell, Windows Server et Linux.</p>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date mono">2025</div>
+        <h3>Home lab personnel</h3>
+        <p>Construction d'une infrastructure simulée sous VirtualBox — Windows Server, Active Directory
+          et GLPI sous Ubuntu — pour s'entraîner sur des cas concrets d'administration et de support.</p>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date mono">2026</div>
+        <h3>Alternance chez Koesio</h3>
+        <p>Intégration en tant qu'alternante support N1, au sein d'une ESN/MSP gérant l'infrastructure IT
+          de clients TPE/PME. Environnement Microsoft 365 au quotidien.</p>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date mono">Sept. 2026</div>
+        <h3>BTS SIO — option SISR</h3>
+        <p>Entrée à MyDigitalSchool Angers. Poursuite du home lab en parallèle : simulation réseau sous GNS3,
+          administration Linux sur machines Debian, préparation à la gestion centralisée des comptes.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="competences" class="reveal">
+    <h2>Compétences</h2>
+    <div class="skill-groups">
+
+      <div class="skill-group">
+        <h3>Réseaux</h3>
+        <div class="tags">
+          <span class="tag">Subnetting</span>
+          <span class="tag">Packet Tracer</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <h3>Systèmes</h3>
+        <div class="tags">
+          <span class="tag">Windows Server</span>
+          <span class="tag">Active Directory</span>
+          <span class="tag">Linux (Debian)</span>
+          <span class="tag">PowerShell</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <h3>Cloud &amp; environnement pro</h3>
+        <div class="tags">
+          <span class="tag">Microsoft 365</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <h3>Support &amp; outils</h3>
+        <div class="tags">
+          <span class="tag">GLPI</span>
+          <span class="tag">Hotline N1</span>
+          <span class="tag">Contexte TPE/PME</span>
+          <span class="tag">VirtualBox</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="projets" class="reveal">
+    <h2>Projets de home lab</h2>
+    <div class="projects">
+
+      <div class="project">
+        <div>
+          <h3>Atlantique Services</h3>
+          <div class="stack mono">AD · Windows Server · GLPI</div>
+        </div>
+        <p>Infrastructure d'entreprise fictive simulée sous VirtualBox : domaine Active Directory
+          (<span class="mono">atlantique-services.local</span>) sur Windows Server, couplé à un serveur GLPI sous
+          Ubuntu pour la gestion de parc. Scripts PowerShell pour automatiser l'onboarding des comptes utilisateurs.</p>
+      </div>
+
+      <div class="project">
+        <div>
+          <h3>Lab Debian client/serveur</h3>
+          <div class="stack mono">Debian · SSH · Apache · cron</div>
+        </div>
+        <p>Deux machines virtuelles Debian sous VirtualBox — une "serveur" en CLI, une "client" en GUI — pour
+          pratiquer l'administration Linux : gestion des paquets, utilisateurs et groupes, SSH, Apache, tâches cron.
+          Objectif en cours : relier les deux pour une gestion centralisée des comptes via NIS ou LDAP.</p>
+      </div>
+
+      <div class="project">
+        <div>
+          <h3>Simulation réseau GNS3</h3>
+          <div class="stack mono">GNS3 · VirtualBox</div>
+        </div>
+        <p>Environnement de simulation réseau combinant GNS3 et VirtualBox, utilisé pour reproduire des topologies
+          et mettre en pratique les concepts du programme BTS SISR au-delà de la théorie.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="contact" class="reveal">
+    <h2>Contact</h2>
+    <p style="color:var(--ink-soft); max-width: 52ch;">
+      En alternance chez Koesio et en BTS SISR — toujours preneuse d'échanges autour de l'infrastructure,
+      du support ou de la reconversion IT.
+    </p>
+    <div class="contact-links">
+      <a href="mailto:votre.email@exemple.com">Email</a>
+      <a href="https://github.com/votre-pseudo" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://linkedin.com/in/votre-profil" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  Anna — Administration systèmes &amp; réseaux
+</footer>
+
+<script>
+  (function () {
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var items = document.querySelectorAll('.reveal');
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      items.forEach(function (el) { el.classList.add('is-visible'); });
+      return;
+    }
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+    items.forEach(function (el) { observer.observe(el); });
+  })();
+</script>
+</body>
+</html>
